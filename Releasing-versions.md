@@ -62,9 +62,16 @@ after the release has been released.
 
 ## Travis cli
 
-*TODO, not active yet. Still missing ARM and Windows*
+*TODO, still missing ARM*
 
 When you create a tag on master, travis cli will see the change and start up. It
 will then start createing binaries for all supported platforms, and once done,
 attach those to the release of that tag. Thanks to the `rust-eveywhere` project,
 you don't actually have to compile any binaries yourself.
+
+IMPORTANT: If appveyor is to work, you must push your stuff first, then tag 
+the latest commit, then push the tag. If you do it in any other order, you may
+find yourself in a situation where appveyor refuses to build the tag, and thus,
+the artifacts. If this happens and you don't want to move tags, you can create
+another tag on the `appveyor` branch and push it correctly, have appveyor trigger
+and deploy artifacts, then upload those manually and delete the tag.
