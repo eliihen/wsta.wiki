@@ -24,7 +24,9 @@ script.
    - `HomebrewFormula/wsta.rb`
    - `build/wsta.spec`
    - `build/debian/`
-   - `wsta.1` and markdown file
+   - `wsta.1`
+ - Run `make wsta.md` to persist version to `wsta.md`
+ - Run `cargo build --release` to persist version to `Cargo.lock`
  - Write release notes
    - `build/debian/changelog`
    - `build/wsta.spec`
@@ -55,10 +57,10 @@ Now, ensure you are on master, and that the commit you are on is tagged with
 Now make a release from that tag on GitHub and attach the release notes you
 wrote earlier.
 
-Afterwards you need to ensure the sha in `HomebrewFormula/wsta.rb` is correct.
-This can only be done by creating a release on GitHub and actually checking the
-hash on the tarball manually. Thus, the homebrew ruby file needs to be updated
-after the release has been released.
+Afterwards you need update the version and ensure the sha in
+`HomebrewFormula/wsta.rb` is correct. This can only be done by creating a release
+on GitHub and actually checking the hash on the tarball manually. Thus, the
+homebrew ruby script needs to be updated after the release has been released.
 
 ## Travis cli
 
